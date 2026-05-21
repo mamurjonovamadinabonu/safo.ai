@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safo AI - Admin Panel</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <h1>Safo AI Admin Panel</h1>
+            <div class="user-info">
+                <span id="user-name">Yuklanmoqda...</span>
+                <span id="user-role" class="badge">-</span>
+                <button onclick="logout()" class="btn-logout">Chiqish</button>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <div id="login-section" class="section">
+                <div class="login-card">
+                    <h2>Kirish</h2>
+                    <p>Telegram ID kiriting:</p>
+                    <input type="text" id="telegram-id" placeholder="Telegram ID">
+                    <button onclick="login()" class="btn-primary">Kirish</button>
+                    <p class="hint">Admin yoki Seller rolga ega foydalanuvchilar kirish mumkin</p>
+                </div>
+            </div>
+
+            <div id="dashboard-section" class="section hidden">
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="showTab('products')">Mahsulotlar</button>
+                    <button class="tab-btn" id="users-tab-btn" onclick="showTab('users')" class="hidden">Foydalanuvchilar</button>
+                </div>
+
+                <div id="products-tab" class="tab-content">
+                    <div class="tab-header">
+                        <h3>Mahsulotlar</h3>
+                        <button onclick="showAddProductForm()" class="btn-add">+ Yangi Mahsulot</button>
+                    </div>
+
+                    <div id="add-product-form" class="form-card hidden">
+                        <h4>Yangi Mahsulot Qo'shish</h4>
+                        <input type="text" id="product-name" placeholder="Mahsulot nomi">
+                        <input type="number" id="product-price" placeholder="Narx (so'm)">
+                        <input type="text" id="product-image" placeholder="Rasm URL">
+                        <textarea id="product-desc" placeholder="Tavsif"></textarea>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="product-allergen">
+                            Allergen Free
+                        </label>
+                        <div class="form-actions">
+                            <button onclick="addProduct()" class="btn-primary">Saqlash</button>
+                            <button onclick="hideAddProductForm()" class="btn-secondary">Bekor</button>
+                        </div>
+                    </div>
+
+                    <div id="products-list" class="products-grid"></div>
+                </div>
+
+                <div id="users-tab" class="tab-content hidden">
+                    <div class="tab-header">
+                        <h3>Foydalanuvchilar</h3>
+                    </div>
+                    <div id="users-list" class="users-table"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

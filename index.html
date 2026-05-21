@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Safo AI</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Telegram Web App SDK -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <div id="toast" class="toast-notification">
+            <i class="ph-fill ph-check-circle"></i>
+            <span id="toast-message">Muvaffaqiyatli!</span>
+        </div>
+        
+        <!-- ==================== LOGIN SCREEN ==================== -->
+        <div id="login-screen" class="screen active">
+            <div class="login-content">
+                <div class="logo-area">
+                    <h1 class="brand-title">Safo AI</h1>
+                    <p class="brand-subtitle">Your personalized concierge for ingredient safety and skin health.</p>
+                </div>
+                
+                <form id="login-form">
+                    <div class="input-group">
+                        <label for="user-name">Ismingiz</label>
+                        <div class="input-wrapper">
+                            <i class="ph ph-user"></i>
+                            <input type="text" id="user-name" placeholder="Masalan: Shahzoda" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary login-btn">
+                        Boshlash <i class="ph ph-arrow-right"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ==================== MAIN APP ==================== -->
+        <div id="main-app" class="screen hidden">
+            <!-- App Header -->
+            <header class="app-header">
+                <div class="header-profile">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop" alt="User Profile" class="avatar-small">
+                </div>
+                <h2 class="header-title brand-title-small" id="header-dynamic-title">Safo AI</h2>
+                <div class="header-action">
+                    <i class="ph ph-gear"></i>
+                </div>
+            </header>
+
+            <div class="screens-container">
+                
+                <!-- === HOME SCREEN === -->
+                <div id="tab-home" class="tab-content active">
+                    <div class="greeting-area">
+                        <h1 class="greeting">Assalomu alaykum,<br><span class="name-highlight" id="display-name"></span> ✨</h1>
+                        <p class="subtitle">Your personal beauty concierge is ready.</p>
+                    </div>
+
+                    <!-- AI Scan Widget -->
+                    <div class="scan-widget-card">
+                        <div class="scan-overlay"></div>
+                        <div class="scan-content">
+                            <span class="badge-label">REAL-TIME SCANNING</span>
+                            <h3>AI Skin Analysis</h3>
+                            <button class="btn-scan" onclick="app.switchTab('chat')">
+                                <i class="ph-bold ph-sparkle"></i> START SMART SCAN
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Skin Intelligence -->
+                    <div class="section-header">
+                        <h3>Skin Intelligence</h3>
+                        <span class="time-ago">2H AGO</span>
+                    </div>
+                    
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <div class="metric-icon hydration"><i class="ph-fill ph-drop"></i></div>
+                            <span class="metric-badge optimal">OPTIMAL</span>
+                            <h2><span id="hydration-val">0</span><span class="percent">%</span></h2>
+                            <p>Hydration</p>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon oiliness"><i class="ph-fill ph-drop-half-bottom"></i></div>
+                            <span class="metric-badge balanced">BALANCED</span>
+                            <h2><span id="oiliness-val">0</span><span class="percent">%</span></h2>
+                            <p>Oiliness</p>
+                        </div>
+                    </div>
+
+                    <!-- Allergy Alert -->
+                    <div class="alert-card" id="home-allergy-alert">
+                        <div class="alert-icon" style="background:#ffeaea; color:#d32f2f;"><i class="ph-bold ph-asterisk"></i></div>
+                        <div class="alert-info">
+                            <h4>Active Allergy Alert</h4>
+                            <p>High pollen levels today</p>
+                        </div>
+                        <i class="ph-bold ph-caret-right alert-arrow"></i>
+                    </div>
+
+                    <!-- Curated Routine -->
+                    <div class="section-header">
+                        <h3>Curated Routine</h3>
+                    </div>
+                    <div class="routine-scroll" id="curated-routine">
+                        <div class="product-item">
+                            <div class="product-img">
+                                <span class="badge-ai-pick">AI PICK</span>
+                                <img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=300&h=300&fit=crop" alt="Serum">
+                            </div>
+                            <span class="product-category">ESSENCE</span>
+                            <h4>Glow Restore Serum</h4>
+                        </div>
+                        <div class="product-item">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=300&h=300&fit=crop" alt="SPF">
+                            </div>
+                            <span class="product-category">PROTECTION</span>
+                            <h4>Daily SPF 50+ Mist</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- === AI CHAT SCREEN === -->
+                <div id="tab-chat" class="tab-content hidden">
+                    <div class="chat-header-info">
+                        <span class="badge-ai-assistant">AI BEAUTY ASSISTANT</span>
+                        <p>Your personalized concierge for<br>ingredient safety and skin health.</p>
+                    </div>
+
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message ai-message">
+                            <div class="msg-bubble">
+                                I noticed some redness on your cheek. Did you use any new cosmetic product or eat something specific recently? 🌸
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <button class="icon-btn"><i class="ph ph-plus-circle"></i></button>
+                        <button class="icon-btn" id="camera-btn"><i class="ph ph-camera"></i></button>
+                        <input type="file" id="camera-input" accept="image/*" capture="environment" hidden>
+                        <input type="text" id="chat-input" placeholder="Type a message...">
+                        <button class="send-btn" id="chat-send-btn"><i class="ph-bold ph-arrow-up"></i></button>
+                    </div>
+                </div>
+
+                <!-- === SHOP SCREEN === -->
+                <div id="tab-shop" class="tab-content hidden">
+                    <div class="search-bar">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" placeholder="Search curated skincare...">
+                        <button class="filter-btn"><i class="ph ph-faders"></i></button>
+                    </div>
+
+                    <div class="section-header shop-header">
+                        <span class="time-ago">SUMMER SELECTION</span>
+                        <h3>Recommended for You</h3>
+                    </div>
+
+                    <div id="products-grid" class="products-grid">
+                        <div class="loading-state"><i class="ph ph-spinner"></i> Loading...</div>
+                    </div>
+
+                    <div class="promo-bundle">
+                        <h3>The Lavender Routine</h3>
+                        <p>Curated for sensitive skin. This limited edition bundle uses calming lavender extracts and zero synthetic alcohol.</p>
+                        <div class="bundle-images">
+                            <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=100&h=100&fit=crop" alt="B1">
+                            <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=100&h=100&fit=crop" alt="B2">
+                            <img src="https://images.unsplash.com/photo-1615397323114-16e6f9ff2035?w=100&h=100&fit=crop" alt="B3">
+                        </div>
+                        <button class="btn-primary full-width mt-15">Buy Full Routine — $112.00</button>
+                    </div>
+                    <div style="height: 40px;"></div>
+                </div>
+
+                <!-- === PROFILE SCREEN === -->
+                <div id="tab-profile" class="tab-content hidden">
+                    <div class="profile-header">
+                        <div class="avatar-large-container">
+                            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&h=300&fit=crop" alt="Profile" class="avatar-large">
+                            <span class="premium-badge">PREMIUM MEMBER</span>
+                        </div>
+                        <h2 class="profile-name" id="profile-name-display"></h2>
+                    </div>
+
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <h2 id="stat-streaks">0</h2>
+                            <p>DAYS STREAKS</p>
+                        </div>
+                        <div class="stat-card">
+                            <h2 id="stat-scanned">0</h2>
+                            <p>PRODUCTS SCANNED</p>
+                        </div>
+                    </div>
+
+                    <div class="profile-card">
+                        <div class="skin-profile-header">
+                            <span>Skin Profile</span>
+                            <span class="badge-combo" id="skin-type-badge">UNKNOWN</span>
+                        </div>
+                        <div class="tags-row">
+                            <span class="tag"><i class="ph-bold ph-flower-lotus"></i> Sensitivity</span>
+                            <span class="tag"><i class="ph-bold ph-drop"></i> Hydration</span>
+                        </div>
+                        <a href="#" class="view-link">View Full Analysis <i class="ph-bold ph-arrow-right"></i></a>
+                    </div>
+
+                    <!-- Allergy Passport -->
+                    <div class="allergy-passport-card">
+                        <div class="card-title">
+                            <i class="ph-bold ph-lock-key"></i>
+                            <span>Allergy Passport</span>
+                        </div>
+                        <p class="allergy-desc">Identified Allergens:</p>
+                        <div id="allergen-list">
+                            <div class="allergen-item" style="background: transparent; border: 1px dashed #ddd; color: #fff;">
+                                <span>No allergens identified yet</span>
+                            </div>
+                        </div>
+                        <button class="btn-manage-allergens">Manage Allergens</button>
+                    </div>
+
+                    <!-- Settings -->
+                    <h4 class="settings-title">ACCOUNT SETTINGS</h4>
+                    <div class="settings-list">
+                        <div class="setting-item">
+                            <i class="ph ph-user"></i>
+                            <span>Personal Information</span>
+                            <i class="ph ph-caret-right ml-auto text-gray"></i>
+                        </div>
+                        <div class="setting-item">
+                            <i class="ph ph-bell"></i>
+                            <span>Notification Preferences</span>
+                            <i class="ph ph-caret-right ml-auto text-gray"></i>
+                        </div>
+                        <div class="setting-item">
+                            <i class="ph ph-shield-check"></i>
+                            <span>Security</span>
+                            <i class="ph ph-caret-right ml-auto text-gray"></i>
+                        </div>
+                    </div>
+
+                    <button class="btn-logout" onclick="app.logout()">
+                        <i class="ph ph-sign-out"></i> Logout
+                    </button>
+                    <div style="height: 40px;"></div>
+                </div>
+
+            </div>
+
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <a href="#" class="nav-item active" data-target="home">
+                    <i class="ph ph-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item" data-target="chat">
+                    <i class="ph ph-chat-centered-text"></i>
+                    <span>AI Chat</span>
+                    <div class="nav-dot"></div>
+                </a>
+                <a href="#" class="nav-item" data-target="shop">
+                    <i class="ph ph-shopping-bag"></i>
+                    <span>Shop</span>
+                </a>
+                <a href="#" class="nav-item" data-target="profile">
+                    <i class="ph ph-user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
