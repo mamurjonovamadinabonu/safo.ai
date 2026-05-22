@@ -4,41 +4,45 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Safo AI</title>
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-    <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <!-- Telegram Web App SDK -->
     <script src="https://telegram.org/js/telegram-web-app.js"></script>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="app-container">
-        
+
         <div id="toast" class="toast-notification">
             <i class="ph-fill ph-check-circle"></i>
             <span id="toast-message">Muvaffaqiyatli!</span>
         </div>
-        
+
         <!-- ==================== LOGIN SCREEN ==================== -->
         <div id="login-screen" class="screen active">
             <div class="login-content">
                 <div class="logo-area">
                     <h1 class="brand-title">Safo AI</h1>
-                    <p class="brand-subtitle">Your personalized concierge for ingredient safety and skin health.</p>
+                    <p class="brand-subtitle">Go'zallik va teri parvarishi bo'yicha shaxsiy yordamchingiz.</p>
                 </div>
-                
-                <form id="login-form">
+
+                <form id="login-form" autocomplete="off">
                     <div class="input-group">
-                        <label for="user-name">Ismingiz</label>
+                        <label for="user-firstname">Ismingiz</label>
                         <div class="input-wrapper">
                             <i class="ph ph-user"></i>
-                            <input type="text" id="user-name" placeholder="Masalan: Shahzoda" required>
+                            <input type="text" id="user-firstname" placeholder="Masalan: Shahzoda" required autocomplete="off">
                         </div>
                     </div>
-                    <button type="submit" class="btn-primary login-btn">
+                    <div class="input-group">
+                        <label for="user-lastname">Familiyangiz</label>
+                        <div class="input-wrapper">
+                            <i class="ph ph-identification-card"></i>
+                            <input type="text" id="user-lastname" placeholder="Masalan: Karimova" required autocomplete="off">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary login-btn" id="login-submit-btn">
                         Boshlash <i class="ph ph-arrow-right"></i>
                     </button>
                 </form>
@@ -49,70 +53,70 @@
         <div id="main-app" class="screen hidden">
             <!-- App Header -->
             <header class="app-header">
-                <div class="header-profile">
-                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop" alt="User Profile" class="avatar-small">
+                <div class="header-profile" id="header-avatar-btn">
+                    <img id="header-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop" alt="User Profile" class="avatar-small">
                 </div>
                 <h2 class="header-title brand-title-small" id="header-dynamic-title">Safo AI</h2>
-                <div class="header-action">
+                <div class="header-action" id="header-settings-btn">
                     <i class="ph ph-gear"></i>
                 </div>
             </header>
 
             <div class="screens-container">
-                
+
                 <!-- === HOME SCREEN === -->
                 <div id="tab-home" class="tab-content active">
                     <div class="greeting-area">
                         <h1 class="greeting">Assalomu alaykum,<br><span class="name-highlight" id="display-name"></span> ✨</h1>
-                        <p class="subtitle">Your personal beauty concierge is ready.</p>
+                        <p class="subtitle">Shaxsiy go'zallik yordamchingiz tayyor.</p>
                     </div>
 
                     <!-- AI Scan Widget -->
-                    <div class="scan-widget-card">
+                    <div class="scan-widget-card" id="home-scan-btn" style="cursor:pointer;">
                         <div class="scan-overlay"></div>
                         <div class="scan-content">
-                            <span class="badge-label">REAL-TIME SCANNING</span>
-                            <h3>AI Skin Analysis</h3>
-                            <button class="btn-scan" onclick="app.switchTab('chat')">
-                                <i class="ph-bold ph-sparkle"></i> START SMART SCAN
+                            <span class="badge-label">REAL-VAQT SKANERI</span>
+                            <h3>AI Teri Tahlili</h3>
+                            <button class="btn-scan" id="home-start-scan-btn">
+                                <i class="ph-bold ph-sparkle"></i> SKANERNI BOSHLASH
                             </button>
                         </div>
                     </div>
 
                     <!-- Skin Intelligence -->
                     <div class="section-header">
-                        <h3>Skin Intelligence</h3>
-                        <span class="time-ago">2H AGO</span>
+                        <h3>Teri Ko'rsatkichlari</h3>
+                        <span class="time-ago" id="last-scan-time">Hali skanerlanmagan</span>
                     </div>
-                    
+
                     <div class="metrics-grid">
                         <div class="metric-card">
                             <div class="metric-icon hydration"><i class="ph-fill ph-drop"></i></div>
                             <span class="metric-badge optimal">OPTIMAL</span>
                             <h2><span id="hydration-val">0</span><span class="percent">%</span></h2>
-                            <p>Hydration</p>
+                            <p>Namlik</p>
                         </div>
                         <div class="metric-card">
                             <div class="metric-icon oiliness"><i class="ph-fill ph-drop-half-bottom"></i></div>
                             <span class="metric-badge balanced">BALANCED</span>
                             <h2><span id="oiliness-val">0</span><span class="percent">%</span></h2>
-                            <p>Oiliness</p>
+                            <p>Yog'lilik</p>
                         </div>
                     </div>
 
                     <!-- Allergy Alert -->
-                    <div class="alert-card" id="home-allergy-alert">
+                    <div class="alert-card" id="home-allergy-alert" style="display:none;">
                         <div class="alert-icon" style="background:#ffeaea; color:#d32f2f;"><i class="ph-bold ph-asterisk"></i></div>
                         <div class="alert-info">
-                            <h4>Active Allergy Alert</h4>
-                            <p>High pollen levels today</p>
+                            <h4>Allergen Ogohlantirish</h4>
+                            <p id="alert-allergen-text">Faol allergenlar topildi</p>
                         </div>
                         <i class="ph-bold ph-caret-right alert-arrow"></i>
                     </div>
 
                     <!-- Curated Routine -->
                     <div class="section-header">
-                        <h3>Curated Routine</h3>
+                        <h3>Tavsiya Etilgan Routine</h3>
                     </div>
                     <div class="routine-scroll" id="curated-routine">
                         <div class="product-item">
@@ -127,8 +131,15 @@
                             <div class="product-img">
                                 <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=300&h=300&fit=crop" alt="SPF">
                             </div>
-                            <span class="product-category">PROTECTION</span>
+                            <span class="product-category">HIMOYA</span>
                             <h4>Daily SPF 50+ Mist</h4>
+                        </div>
+                        <div class="product-item">
+                            <div class="product-img">
+                                <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=300&h=300&fit=crop" alt="Oil">
+                            </div>
+                            <span class="product-category">KECHA</span>
+                            <h4>Midnight Repair Oil</h4>
                         </div>
                     </div>
                 </div>
@@ -137,22 +148,29 @@
                 <div id="tab-chat" class="tab-content hidden">
                     <div class="chat-header-info">
                         <span class="badge-ai-assistant">AI BEAUTY ASSISTANT</span>
-                        <p>Your personalized concierge for<br>ingredient safety and skin health.</p>
+                        <p>Ingredient xavfsizligi va teri salomatligi bo'yicha<br>shaxsiy yordamchingiz.</p>
                     </div>
 
                     <div class="chat-messages" id="chat-messages">
                         <div class="message ai-message">
                             <div class="msg-bubble">
-                                I noticed some redness on your cheek. Did you use any new cosmetic product or eat something specific recently? 🌸
+                                Salom! Men Safo AI — go'zallik va teri parvarishi bo'yicha yordamchingizman. 🌸<br><br>
+                                Ingredient tekshirish, teri tahlili yoki mahsulot haqida savol bering!<br><br>
+                                📷 Kamera tugmasini bosib yuzingizni skanerlashingiz ham mumkin.
                             </div>
                         </div>
                     </div>
 
                     <div class="chat-input-area">
-                        <button class="icon-btn"><i class="ph ph-plus-circle"></i></button>
-                        <button class="icon-btn" id="camera-btn"><i class="ph ph-camera"></i></button>
+                        <button class="icon-btn" id="chat-attach-btn" title="Fayl biriktirish">
+                            <i class="ph ph-plus-circle"></i>
+                        </button>
+                        <button class="icon-btn" id="camera-btn" title="Kamera orqali skanerlash">
+                            <i class="ph ph-camera"></i>
+                        </button>
+                        <!-- Kamera uchun: to'g'ridan-to'g'ri kameraga kiradi -->
                         <input type="file" id="camera-input" accept="image/*" capture="environment" hidden>
-                        <input type="text" id="chat-input" placeholder="Type a message...">
+                        <input type="text" id="chat-input" placeholder="Savol yozing...">
                         <button class="send-btn" id="chat-send-btn"><i class="ph-bold ph-arrow-up"></i></button>
                     </div>
                 </div>
@@ -161,28 +179,30 @@
                 <div id="tab-shop" class="tab-content hidden">
                     <div class="search-bar">
                         <i class="ph ph-magnifying-glass"></i>
-                        <input type="text" placeholder="Search curated skincare...">
-                        <button class="filter-btn"><i class="ph ph-faders"></i></button>
+                        <input type="text" id="shop-search-input" placeholder="Mahsulot qidiring...">
+                        <button class="filter-btn" id="shop-filter-btn"><i class="ph ph-faders"></i></button>
                     </div>
 
                     <div class="section-header shop-header">
-                        <span class="time-ago">SUMMER SELECTION</span>
-                        <h3>Recommended for You</h3>
+                        <span class="time-ago">YOZGI TANLOV</span>
+                        <h3>Siz Uchun Tavsiyalar</h3>
                     </div>
 
                     <div id="products-grid" class="products-grid">
-                        <div class="loading-state"><i class="ph ph-spinner"></i> Loading...</div>
+                        <div class="loading-state"><i class="ph ph-spinner"></i> Yuklanmoqda...</div>
                     </div>
 
                     <div class="promo-bundle">
-                        <h3>The Lavender Routine</h3>
-                        <p>Curated for sensitive skin. This limited edition bundle uses calming lavender extracts and zero synthetic alcohol.</p>
+                        <h3>Lavender Routine</h3>
+                        <p>Sezgir teri uchun maxsus to'plam. Tinchlantiruvchi lavanda ekstrakti va sintetik spirtlarsiz.</p>
                         <div class="bundle-images">
                             <img src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=100&h=100&fit=crop" alt="B1">
                             <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=100&h=100&fit=crop" alt="B2">
                             <img src="https://images.unsplash.com/photo-1615397323114-16e6f9ff2035?w=100&h=100&fit=crop" alt="B3">
                         </div>
-                        <button class="btn-primary full-width mt-15">Buy Full Routine — $112.00</button>
+                        <button class="btn-primary full-width mt-15" id="buy-bundle-btn">
+                            To'liq Routineni Sotib Olish — $112.00
+                        </button>
                     </div>
                     <div style="height: 40px;"></div>
                 </div>
@@ -192,71 +212,92 @@
                     <div class="profile-header">
                         <div class="avatar-large-container">
                             <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&h=300&fit=crop" alt="Profile" class="avatar-large">
-                            <span class="premium-badge">PREMIUM MEMBER</span>
+                            <span class="premium-badge">PREMIUM A'ZO</span>
                         </div>
                         <h2 class="profile-name" id="profile-name-display"></h2>
+                        <p class="profile-skin-type" id="profile-skin-type-text" style="color:#a0a0b0; font-size:13px; margin-top:4px;"></p>
                     </div>
 
                     <div class="stats-row">
                         <div class="stat-card">
                             <h2 id="stat-streaks">0</h2>
-                            <p>DAYS STREAKS</p>
+                            <p>STREAK KUNLAR</p>
                         </div>
                         <div class="stat-card">
                             <h2 id="stat-scanned">0</h2>
-                            <p>PRODUCTS SCANNED</p>
+                            <p>SKANERLANGAN</p>
                         </div>
                     </div>
 
                     <div class="profile-card">
                         <div class="skin-profile-header">
-                            <span>Skin Profile</span>
+                            <span>Teri Profili</span>
                             <span class="badge-combo" id="skin-type-badge">UNKNOWN</span>
                         </div>
                         <div class="tags-row">
-                            <span class="tag"><i class="ph-bold ph-flower-lotus"></i> Sensitivity</span>
-                            <span class="tag"><i class="ph-bold ph-drop"></i> Hydration</span>
+                            <span class="tag"><i class="ph-bold ph-flower-lotus"></i> Sezgirlik</span>
+                            <span class="tag"><i class="ph-bold ph-drop"></i> Namlik</span>
                         </div>
-                        <a href="#" class="view-link">View Full Analysis <i class="ph-bold ph-arrow-right"></i></a>
+                        <a href="#" class="view-link" id="view-full-analysis-btn">
+                            To'liq Tahlilni Ko'rish <i class="ph-bold ph-arrow-right"></i>
+                        </a>
                     </div>
 
                     <!-- Allergy Passport -->
                     <div class="allergy-passport-card">
                         <div class="card-title">
                             <i class="ph-bold ph-lock-key"></i>
-                            <span>Allergy Passport</span>
+                            <span>Allergen Pasporti</span>
                         </div>
-                        <p class="allergy-desc">Identified Allergens:</p>
+                        <p class="allergy-desc">Aniqlangan Allergenlar:</p>
                         <div id="allergen-list">
-                            <div class="allergen-item" style="background: transparent; border: 1px dashed #ddd; color: #fff;">
-                                <span>No allergens identified yet</span>
+                            <div class="allergen-item" style="background: transparent; border: 1px dashed rgba(255,255,255,0.3); color: #fff; padding: 16px; border-radius: 16px; display:flex; align-items:center; gap:12px; font-size:13px;">
+                                <span>Hali allergenlar aniqlanmagan</span>
                             </div>
                         </div>
-                        <button class="btn-manage-allergens">Manage Allergens</button>
+                        <button class="btn-manage-allergens" id="manage-allergens-btn">
+                            Allergenlarni Boshqarish
+                        </button>
+                    </div>
+
+                    <!-- Ingredient Search -->
+                    <div class="allergy-passport-card" style="margin-top:16px;">
+                        <div class="card-title">
+                            <i class="ph-bold ph-flask"></i>
+                            <span>Ingredient Tekshirish</span>
+                        </div>
+                        <div class="input-wrapper" style="margin-top:12px;">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" id="ingredient-search-input" placeholder="Masalan: retinol, parabens..." style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.2); color:#fff; border-radius:12px; padding:12px 12px 12px 40px; width:100%; font-size:14px;">
+                        </div>
+                        <button class="btn-manage-allergens" id="ingredient-search-btn" style="margin-top:10px;">
+                            <i class="ph ph-magnifying-glass"></i> Qidirish
+                        </button>
+                        <div id="ingredient-result" style="margin-top:12px;"></div>
                     </div>
 
                     <!-- Settings -->
-                    <h4 class="settings-title">ACCOUNT SETTINGS</h4>
+                    <h4 class="settings-title">HISOB SOZLAMALARI</h4>
                     <div class="settings-list">
-                        <div class="setting-item">
+                        <div class="setting-item" id="setting-personal-info">
                             <i class="ph ph-user"></i>
-                            <span>Personal Information</span>
+                            <span>Shaxsiy Ma'lumot</span>
                             <i class="ph ph-caret-right ml-auto text-gray"></i>
                         </div>
-                        <div class="setting-item">
+                        <div class="setting-item" id="setting-notifications">
                             <i class="ph ph-bell"></i>
-                            <span>Notification Preferences</span>
+                            <span>Bildirishnomalar</span>
                             <i class="ph ph-caret-right ml-auto text-gray"></i>
                         </div>
-                        <div class="setting-item">
+                        <div class="setting-item" id="setting-security">
                             <i class="ph ph-shield-check"></i>
-                            <span>Security</span>
+                            <span>Xavfsizlik</span>
                             <i class="ph ph-caret-right ml-auto text-gray"></i>
                         </div>
                     </div>
 
-                    <button class="btn-logout" onclick="app.logout()">
-                        <i class="ph ph-sign-out"></i> Logout
+                    <button class="btn-logout" id="logout-btn">
+                        <i class="ph ph-sign-out"></i> Chiqish
                     </button>
                     <div style="height: 40px;"></div>
                 </div>
@@ -265,22 +306,22 @@
 
             <!-- Bottom Navigation -->
             <nav class="bottom-nav">
-                <a href="#" class="nav-item active" data-target="home">
+                <a href="#" class="nav-item active" id="nav-home" data-target="home">
                     <i class="ph ph-house"></i>
-                    <span>Home</span>
+                    <span>Bosh Sahifa</span>
                 </a>
-                <a href="#" class="nav-item" data-target="chat">
+                <a href="#" class="nav-item" id="nav-chat" data-target="chat">
                     <i class="ph ph-chat-centered-text"></i>
                     <span>AI Chat</span>
                     <div class="nav-dot"></div>
                 </a>
-                <a href="#" class="nav-item" data-target="shop">
+                <a href="#" class="nav-item" id="nav-shop" data-target="shop">
                     <i class="ph ph-shopping-bag"></i>
-                    <span>Shop</span>
+                    <span>Do'kon</span>
                 </a>
-                <a href="#" class="nav-item" data-target="profile">
+                <a href="#" class="nav-item" id="nav-profile" data-target="profile">
                     <i class="ph ph-user"></i>
-                    <span>Profile</span>
+                    <span>Profil</span>
                 </a>
             </nav>
         </div>

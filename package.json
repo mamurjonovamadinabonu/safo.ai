@@ -4,7 +4,9 @@
   "description": "Safo AI Telegram Mini App",
   "main": "bot.js",
   "scripts": {
-    "start": "node bot.js",
+    "start": "node start.js",
+    "server": "node server.js",
+    "bot": "node bot.js",
     "dev": "node start.js"
   },
   "dependencies": {
